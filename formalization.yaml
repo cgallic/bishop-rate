@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: "The logarithmic cost of maximality for nonattacking bishops"
+  description: >-
+    On a fixed n by n board let A count all nonattacking bishop subsets and M count inclusion-maximal ones.
+    For K greater than one satisfying K log K = n, we prove that log(A/M) divided by the square root of K tends to four.
+    For n at least five the absolute error in approximating log(A/M) by four times the square root of K is at most 192 log n.
+    The proof includes the diagonal decomposition and triangular estimates.
+  authors: ["Connor Gallic"]
+  responsible_maintainers: ["Connor Gallic"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A16"]
+sources:
+  - title: "The leading constant four in the logarithmic gap between all and maximal bishop placements"
+    type: original-proof
+    relationship: other
+    note: "First presented here to our knowledge. See PRIORITY.md for search limits."
+  - title: "The OEIS maximal-bishop growth conjecture: an extension of Arshon's enumeration"
+    authors: ["Haobo Ma", "Wenlin Zhang"]
+    id: "https://doi.org/10.5281/zenodo.24487649"
+    relationship: background
+    note: "Earlier common exponential growth result, used for context. The proof here derives the finer rate directly."
+    author_endorsement: not-contacted
+  - title: "Simplicial complexes of triangular Ferrers boards"
+    authors: ["Eric Clark", "Matthew Zeckner"]
+    id: "https://doi.org/10.1007/s10801-012-0385-x"
+    relationship: background
+    note: "Related triangular enumeration."
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: "Exact square-board bound and normalized limit including all intermediate estimates. The informal probability corollaries are not separately formalized."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT (Codex)"]
+      framework: "Codex"
+      tool_setup: "Agent selected the problem, developed the mathematics, wrote Lean and prose, executed checks and investigated prior work."
+      prompting_notes: "Connor Gallic directed the discovery search, requested full verification including the triangular estimates and directed the priority and submission checks."
+  spend_usd: "not tracked"
+  notes: "Human project direction and agent-generated mathematics and formalization. No independent human mathematical review claimed."
+fidelity:
+  divergences: "Original rate result. The board is fixed, the empty placement is counted, and maximality means inclusion-maximality."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Agent reviewed diagonal definitions, ran finite count comparisons and checked the theorem in Lean 4.19 and its port in Lean 4.35."
+alignment:
+  namespace: "BishopRate"
+  statements:
+    - source: "Bishop-proof.pdf, verified limit and finite bound"
+      lean: BishopRate.maximalBishops
+      module: Solution
+      status: proved
+      note: "The same K satisfies the defining equation for n at least three, the bound from five, and the limit."
+acknowledgements: "Lean, Mathlib and the Palomar template. See PRIORITY.md for background."
